@@ -18,7 +18,6 @@ public class ImageController {
         this.imageService = imageService;
     }
 
-    // -------- Resize --------
     @PostMapping("/resize")
     public ResponseEntity<byte[]> resizeFile(
             @RequestParam MultipartFile file,
@@ -47,7 +46,6 @@ public class ImageController {
         return buildResponse(image, format);
     }
 
-    // -------- Compress --------
     @PostMapping("/compress")
     public ResponseEntity<byte[]> compressFile(
             @RequestParam MultipartFile file,
@@ -70,7 +68,6 @@ public class ImageController {
         return buildResponse(image, format);
     }
 
-    // -------- Convert --------
     @PostMapping("/convert")
     public ResponseEntity<byte[]> convertFile(
             @RequestParam MultipartFile file,
@@ -89,7 +86,6 @@ public class ImageController {
         return buildResponse(image, format);
     }
 
-    // -------- Helper --------
     private ResponseEntity<byte[]> buildResponse(byte[] image, String format) {
         String fileExt = (format != null && !format.isEmpty()) ? format.toLowerCase() : "png";
 
